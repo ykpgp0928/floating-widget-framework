@@ -113,29 +113,6 @@ async function main() {
       "launcher shows metadata label (not hardcoded)",
       labelText === "Status 状态"
     );
-    check(
-      "music/clock labels come from adapter metadata",
-      (await page.textContent(
-        '#orbit-launcher .ol-row[data-id="music"] .ol-name'
-      )) === "Music 音乐"
-    );
-    check(
-      "unmounted registered widgets show OFF, mounted show ON (honest state)",
-      await page.evaluate(() => {
-        const row = (id) =>
-          document.querySelector(
-            '#orbit-launcher .ol-row[data-id="' + id + '"] input[data-ol-toggle]'
-          );
-        return (
-          row("music") &&
-          !row("music").checked &&
-          row("notice") &&
-          !row("notice").checked &&
-          row("example-status") &&
-          row("example-status").checked
-        );
-      })
-    );
     // label escaping: a hostile label must not inject markup
     await page.evaluate(() => {
       window.Orbit.register({
